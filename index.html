@@ -1570,6 +1570,7 @@ function slotParts(day, docs, slots){
     const [sec, blk] = sl.split(".");
     for (const d of docs){
       let lines = null;
+      if (d.k==="tri/t00" && sec!=="esp") continue; // Μ. Σάββατο πρωί: μόνο ὁ ἑσπερινὸς ἀνήκει στὸ Πάσχα
       if (sec==="men"){
         if (!d.k.startsWith("men/") || day.fixed || (day.off>=-7 && day.off<=6)) continue;
         lines = (d.svc.esp && d.svc.esp.apol) || (d.svc.orth && d.svc.orth.apol);
